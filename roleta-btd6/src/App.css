@@ -1,0 +1,245 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #12161f;
+    color: #f1f5f9;
+}
+
+.app-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.app-header h1 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.category-section {
+    margin-bottom: 1.75rem;
+}
+
+.category-title {
+    font-size: 1.15rem;
+    margin: 0 0 0.75rem 0;
+    padding-left: 0.65rem;
+    border-left: 4px solid #64748b;
+}
+
+.cat-border-primary {
+    border-color: #3b82f6;
+}
+
+.cat-border-military {
+    border-color: #22c55e;
+}
+
+.cat-border-magic {
+    border-color: #a855f7;
+}
+
+.cat-border-support {
+    border-color: #f59e0b;
+}
+
+/* Lista horizontal responsiva (PC e telemóvel) */
+.horizontal-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.monkey-card {
+    flex: 1 1 155px;
+    max-width: 195px;
+    background: #1e2533;
+    border: 1px solid #2e384d;
+    border-radius: 12px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.2s;
+}
+
+.monkey-card.disabled {
+    opacity: 0.45;
+}
+
+.monkey-img,
+.monkey-fallback {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: contain;
+    margin-bottom: 0.5rem;
+}
+
+.monkey-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.cat-primary {
+    background: #2563eb;
+}
+
+.cat-military {
+    background: #16a34a;
+}
+
+.cat-magic {
+    background: #9333ea;
+}
+
+.cat-support {
+    background: #d97706;
+}
+
+.monkey-name {
+    font-size: 0.85rem;
+    text-align: center;
+    margin: 0 0 0.65rem 0;
+    min-height: 2.1em;
+    display: flex;
+    align-items: center;
+}
+
+.controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+}
+
+.control-row input {
+    width: 48px;
+    padding: 0.2rem 0.3rem;
+    border-radius: 6px;
+    border: 1px solid #3b4761;
+    background: #0f131a;
+    color: #fff;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* Zona do input total + botão Rodar */
+.spin-controls {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    background: #1e2533;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.total-input-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+}
+
+.total-input-label input {
+    width: 65px;
+    padding: 0.4rem;
+    border-radius: 8px;
+    border: 1px solid #3b4761;
+    background: #0f131a;
+    color: #fff;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.spin-button {
+    width: 100%;
+    max-width: 280px;
+    padding: 0.8rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.1s, filter 0.2s;
+}
+
+.spin-button:hover {
+    filter: brightness(1.08);
+}
+
+.spin-button:active {
+    transform: scale(0.98);
+}
+
+/* Resultados */
+.results-section {
+    margin-top: 2rem;
+}
+
+.results-section h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.results-list {
+    justify-content: center;
+}
+
+.result-card {
+    flex: 0 1 150px;
+    background: #1e2533;
+    border: 2px solid #22c55e;
+    border-radius: 12px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.result-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.result-path {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #4ade80;
+    background: #0f131a;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+}
+
+@media (min-width: 768px) {
+    .app-container {
+        padding: 2rem;
+    }
+
+    .monkey-card {
+        flex: 0 0 170px;
+    }
+}
