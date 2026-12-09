@@ -21,16 +21,17 @@ export const INITIAL_MONKEYS: MonkeyConfig[] = [
 
     // --- MAGIC ---
     { id: 'wizard', name: 'Wizard Monkey', category: 'Magic', max: 3, paths: [5, 5, 5] },
-    { id: 'super', name: 'Super Monkey', category: 'Magic', max: 2, paths: [5, 5, 5] },
+    { id: 'super', name: 'Super Monkey', category: 'Magic', max: 3, paths: [5, 5, 5] },
     { id: 'ninja', name: 'Ninja Monkey', category: 'Magic', max: 3, paths: [5, 5, 5] },
     { id: 'alchemist', name: 'Alchemist', category: 'Magic', max: 3, paths: [5, 5, 5] },
     { id: 'druid', name: 'Druid', category: 'Magic', max: 3, paths: [5, 5, 5] },
     { id: 'mermonkey', name: 'Mermonkey', category: 'Magic', max: 3, paths: [5, 5, 5] },
+    { id: 'skywarden', name: 'Skywarden', category: 'Magic', max: 3, paths: [5, 5, 5] },
 
     // --- SUPPORT ---
     { id: 'farm', name: 'Banana Farm', category: 'Support', max: 3, paths: [5, 5, 5] },
     { id: 'spike', name: 'Spike Factory', category: 'Support', max: 3, paths: [5, 5, 5] },
-    { id: 'village', name: 'Monkey Village', category: 'Support', max: 2, paths: [5, 5, 5] },
+    { id: 'village', name: 'Monkey Village', category: 'Support', max: 3, paths: [5, 5, 5] },
     { id: 'engineer', name: 'Engineer Monkey', category: 'Support', max: 3, paths: [5, 5, 5] },
     { id: 'beast', name: 'Beast Handler', category: 'Support', max: 3, paths: [5, 5, 5] },
     { id: 'bloonscrapper', name: 'Bloonscrapper', category: 'Support', max: 3, paths: [5, 5, 5] },

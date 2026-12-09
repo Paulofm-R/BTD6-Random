@@ -1,17 +1,25 @@
-import { useState } from 'react';
-import { INITIAL_MONKEYS } from './data/monkeys';
-import type { MonkeyCategory, MonkeyConfig, RolledTower } from './types/btd6';
-import { rollTeam } from './utils/roulette';
-import './App.css';
+import { useState } from "react";
+import { INITIAL_MONKEYS } from "./data/monkeys";
+import type { MonkeyCategory, MonkeyConfig, RolledTower } from "./types/btd6";
+import { rollTeam } from "./utils/roulette";
+import "./App.css";
 
 const CATEGORIES: { key: MonkeyCategory; label: string }[] = [
-  { key: 'Primary', label: 'Primária' },
-  { key: 'Military', label: 'Militar' },
-  { key: 'Magic', label: 'Mágico' },
-  { key: 'Support', label: 'Suporte' },
+  { key: "Primary", label: "Primária" },
+  { key: "Military", label: "Militar" },
+  { key: "Magic", label: "Mágico" },
+  { key: "Support", label: "Suporte" },
 ];
 
-function MonkeyImage({ id, name, category }: { id: string; name: string; category: MonkeyCategory }) {
+function MonkeyImage({
+  id,
+  name,
+  category,
+}: {
+  id: string;
+  name: string;
+  category: MonkeyCategory;
+}) {
   const [imgError, setImgError] = useState(false);
 
   if (imgError) {
@@ -32,6 +40,75 @@ function MonkeyImage({ id, name, category }: { id: string; name: string; categor
   );
 }
 
+interface NumberStepperProps {
+  label: string;
+  value: number;
+  min?: number;
+  max?: number;
+  onChange: (newValue: number) => void;
+}
+
+function NumberStepper({
+  label,
+  value,
+  min = 0,
+  max,
+  onChange,
+}: NumberStepperProps) {
+  const handleDecrement = () => {
+    onChange(Math.max(min, value - 1));
+  };
+
+  const handleIncrement = () => {
+    const next = value + 1;
+    onChange(max !== undefined ? Math.min(max, next) : next);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const parsed = parseInt(e.target.value, 10);
+    if (Number.isNaN(parsed)) {
+      onChange(min);
+      return;
+    }
+    const clampedMin = Math.max(min, parsed);
+    onChange(max !== undefined ? Math.min(max, clampedMin) : clampedMin);
+  };
+
+  return (
+    <div className="control-row">
+      <span>{label}</span>
+      <div className="stepper">
+        <button
+          type="button"
+          className="stepper-btn"
+          onClick={handleDecrement}
+          disabled={value <= min}
+          aria-label={`Diminuir ${label}`}
+        >
+          −
+        </button>
+        <input
+          type="number"
+          inputMode="numeric"
+          min={min}
+          max={max}
+          value={value}
+          onChange={handleInputChange}
+        />
+        <button
+          type="button"
+          className="stepper-btn"
+          onClick={handleIncrement}
+          disabled={max !== undefined && value >= max}
+          aria-label={`Aumentar ${label}`}
+        >
+          +
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [monkeys, setMonkeys] = useState<MonkeyConfig[]>(INITIAL_MONKEYS);
   const [maxTotal, setMaxTotal] = useState<number>(5);
@@ -40,7 +117,7 @@ export default function App() {
   const updateMax = (id: string, value: number) => {
     const safeValue = Number.isNaN(value) ? 0 : Math.max(0, value);
     setMonkeys((prev) =>
-      prev.map((m) => (m.id === id ? { ...m, max: safeValue } : m))
+      prev.map((m) => (m.id === id ? { ...m, max: safeValue } : m)),
     );
   };
 
@@ -52,7 +129,7 @@ export default function App() {
         const nextPaths: [number, number, number] = [...m.paths];
         nextPaths[pathIndex] = clamped;
         return { ...m, paths: nextPaths };
-      })
+      }),
     );
   };
 
@@ -71,60 +148,51 @@ export default function App() {
 
         return (
           <section key={key} className="category-section">
-            <h2 className={`category-title cat-border-${key.toLowerCase()}`}>{label}</h2>
+            <h2 className={`category-title cat-border-${key.toLowerCase()}`}>
+              {label}
+            </h2>
 
             <div className="horizontal-list">
               {categoryMonkeys.map((monkey) => (
                 <article
                   key={monkey.id}
-                  className={`monkey-card ${monkey.max === 0 ? 'disabled' : ''}`}
+                  className={`monkey-card ${monkey.max === 0 ? "disabled" : ""}`}
                 >
-                  <MonkeyImage id={monkey.id} name={monkey.name} category={monkey.category} />
+                  <MonkeyImage
+                    id={monkey.id}
+                    name={monkey.name}
+                    category={monkey.category}
+                  />
                   <h3 className="monkey-name">{monkey.name}</h3>
 
                   <div className="controls">
-                    <label className="control-row">
-                      <span>Qtd. Máx</span>
-                      <input
-                        type="number"
-                        min={0}
-                        value={monkey.max}
-                        onChange={(e) => updateMax(monkey.id, parseInt(e.target.value, 10))}
-                      />
-                    </label>
-
-                    <label className="control-row">
-                      <span>Cima</span>
-                      <input
-                        type="number"
-                        min={0}
-                        max={5}
-                        value={monkey.paths[0]}
-                        onChange={(e) => updatePathMax(monkey.id, 0, parseInt(e.target.value, 10))}
-                      />
-                    </label>
-
-                    <label className="control-row">
-                      <span>Meio</span>
-                      <input
-                        type="number"
-                        min={0}
-                        max={5}
-                        value={monkey.paths[1]}
-                        onChange={(e) => updatePathMax(monkey.id, 1, parseInt(e.target.value, 10))}
-                      />
-                    </label>
-
-                    <label className="control-row">
-                      <span>Baixo</span>
-                      <input
-                        type="number"
-                        min={0}
-                        max={5}
-                        value={monkey.paths[2]}
-                        onChange={(e) => updatePathMax(monkey.id, 2, parseInt(e.target.value, 10))}
-                      />
-                    </label>
+                    <NumberStepper
+                      label="Qtd. Máx"
+                      value={monkey.max}
+                      min={0}
+                      onChange={(val) => updateMax(monkey.id, val)}
+                    />
+                    <NumberStepper
+                      label="Cima"
+                      value={monkey.paths[0]}
+                      min={0}
+                      max={5}
+                      onChange={(val) => updatePathMax(monkey.id, 0, val)}
+                    />
+                    <NumberStepper
+                      label="Meio"
+                      value={monkey.paths[1]}
+                      min={0}
+                      max={5}
+                      onChange={(val) => updatePathMax(monkey.id, 1, val)}
+                    />
+                    <NumberStepper
+                      label="Baixo"
+                      value={monkey.paths[2]}
+                      min={0}
+                      max={5}
+                      onChange={(val) => updatePathMax(monkey.id, 2, val)}
+                    />
                   </div>
                 </article>
               ))}
@@ -134,15 +202,14 @@ export default function App() {
       })}
 
       <section className="spin-controls">
-        <label className="total-input-label">
-          <span>Máximo de macacos no sorteio:</span>
-          <input
-            type="number"
-            min={1}
+        <div className="total-stepper-wrapper">
+          <NumberStepper
+            label="Máx. de macacos:"
             value={maxTotal}
-            onChange={(e) => setMaxTotal(Math.max(1, parseInt(e.target.value, 10) || 1))}
+            min={1}
+            onChange={setMaxTotal}
           />
-        </label>
+        </div>
 
         <button type="button" className="spin-button" onClick={handleSpin}>
           Rodar
@@ -161,7 +228,7 @@ export default function App() {
                   category={item.monkey.category}
                 />
                 <span className="result-name">{item.monkey.name}</span>
-                <span className="result-path">{item.upgrades.join('-')}</span>
+                <span className="result-path">{item.upgrades.join("-")}</span>
               </div>
             ))}
           </div>
